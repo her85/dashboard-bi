@@ -1,0 +1,194 @@
+/*
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  ESTILOS GLOBALES — claims-app                                               ║
+║                                                                              ║
+║  Secciones:                                                                  ║
+║  1. TEMAS (PRESET)  — Aura · Lara · Nora                                    ║
+║  2. SUPERFICIE      — light (Zinc) · medium (Slate) · dark (Stone)          ║
+║  3. TIPO DE FUENTE  — inter · roboto · lato · nunito · system                ║
+║  4. TAMAÑO DE FUENTE — compact (13px) · normal (14px) · comfortable (16px)  ║
+║  5. OVERRIDES       — ajustes puntuales de componentes PrimeVue              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+*/
+
+/* ════════════════════════════════════════════════════════════════════════════
+   1. TEMAS (PRESET)
+   ──────────────────────────────────────────────────────────────────────────
+   Los presets se controlan desde config.ts con usePreset() de @primeuix/themes.
+   Definen la personalidad visual completa de los componentes PrimeVue.
+
+   · aura (por defecto) — moderno, redondeado, suave
+   · lara               — formal y estructurado
+   · nora               — minimalista, estilo outline
+
+   El selector de UI está en el drawer de ajustes (MainLayout.vue).
+   Se persiste en localStorage bajo la clave 'theme'.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   2. SUPERFICIE (SURFACE PALETTE)
+   ──────────────────────────────────────────────────────────────────────────
+   Controla la escala de grises base (fondos, tarjetas, bordes, texto).
+   Se gestiona desde config.ts con updateSurfacePalette() de @primeuix/themes.
+   El atributo [data-surface] se aplica en <html> para soporte CSS adicional.
+
+   · light  (Zinc)  — blancos limpios y neutrales          data-surface="light"
+   · medium (Slate) — grises con tinte azulado             data-surface="medium"
+   · dark   (Stone) — grises cálidos y profundos           data-surface="dark"
+
+   Se persiste en localStorage bajo la clave 'surface'.
+
+   ── IMPLEMENTACIÓN CSS ALTERNATIVA ─────────────────────────────────────────
+   Si prefieres control puramente CSS (sin actualizaciones JS), descomenta los
+   bloques de abajo. Se usa html[data-surface] (especificidad 0,1,1) para
+   superar a los :root (0,1,0) inyectados en runtime por PrimeVue.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* SURFACE LIGHT — Zinc: blancos limpios y neutrales */
+/*
+html:not([data-surface]),
+html[data-surface="light"] {
+    --p-surface-0:   #ffffff;
+    --p-surface-50:  #fafafa;
+    --p-surface-100: #f4f4f5;
+    --p-surface-200: #e4e4e7;
+    --p-surface-300: #d4d4d8;
+    --p-surface-400: #a1a1aa;
+    --p-surface-500: #71717a;
+    --p-surface-600: #52525b;
+    --p-surface-700: #3f3f46;
+    --p-surface-800: #27272a;
+    --p-surface-900: #18181b;
+    --p-surface-950: #09090b;
+}
+*/
+
+/* SURFACE MEDIUM — Slate: grises con tinte azulado */
+/*
+html[data-surface="medium"] {
+    --p-surface-0:   #ffffff;
+    --p-surface-50:  #f8fafc;
+    --p-surface-100: #f1f5f9;
+    --p-surface-200: #e2e8f0;
+    --p-surface-300: #cbd5e1;
+    --p-surface-400: #94a3b8;
+    --p-surface-500: #64748b;
+    --p-surface-600: #475569;
+    --p-surface-700: #334155;
+    --p-surface-800: #1e293b;
+    --p-surface-900: #0f172a;
+    --p-surface-950: #020617;
+}
+*/
+
+/* SURFACE DARK — Stone: grises cálidos y profundos */
+/*
+html[data-surface="dark"] {
+    --p-surface-0:   #fafaf9;
+    --p-surface-50:  #f5f5f4;
+    --p-surface-100: #e7e5e4;
+    --p-surface-200: #d6d3d1;
+    --p-surface-300: #a8a29e;
+    --p-surface-400: #78716c;
+    --p-surface-500: #57534e;
+    --p-surface-600: #44403c;
+    --p-surface-700: #292524;
+    --p-surface-800: #1c1917;
+    --p-surface-900: #0c0a09;
+    --p-surface-950: #030201;
+}
+*/
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   3. TIPO DE FUENTE
+   ──────────────────────────────────────────────────────────────────────────
+   Controla la familia tipográfica de la interfaz completa.
+   Se gestiona desde config.ts aplicando data-font en <html>.
+   Las fuentes de Google se cargan bajo demanda solo cuando son seleccionadas
+   (se inyecta un <link> en el <head> desde config.ts).
+
+   · system  — fuente del SO (sin carga de red, máximo rendimiento)
+   · inter   — sans-serif moderna, alta legibilidad para interfaces
+   · roboto  — sans-serif neutra y estructurada (Material Design)
+   · lato    — sans-serif elegante y humanista
+   · nunito  — sans-serif redondeada y amigable
+
+   Se persiste en localStorage bajo la clave 'fontFamily'.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Fuente del sistema — sin carga de red */
+html:not([data-font]),
+html[data-font="system"] {
+    --app-font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                       'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Inter — moderna y legible para UIs */
+html[data-font="inter"] {
+    --app-font-family: 'Inter', sans-serif;
+}
+
+/* Roboto — neutra y estructurada */
+html[data-font="roboto"] {
+    --app-font-family: 'Roboto', sans-serif;
+}
+
+/* Lato — elegante y humanista */
+html[data-font="lato"] {
+    --app-font-family: 'Lato', sans-serif;
+}
+
+/* Nunito — redondeada y amigable */
+html[data-font="nunito"] {
+    --app-font-family: 'Nunito', sans-serif;
+}
+
+/* Aplicación global de la familia tipográfica ────────────────────────────── */
+/* --app-font-family se asigna automáticamente según [data-font].
+   El inline style en <html> (aplicado desde config.ts) propaga la fuente
+   a todos los elementos por herencia CSS, SIN usar !important, de modo que
+   las fuentes de iconos (PrimeIcons: 'primeicons') conservan su override. */
+html {
+    --font-family: var(--app-font-family);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   4. TAMAÑO DE FUENTE
+   ──────────────────────────────────────────────────────────────────────────
+   Controla el tamaño base del documento. Como PrimeFlex y PrimeVue usan
+   unidades rem, cambiar font-size en <html> escala toda la interfaz.
+   Se gestiona desde config.ts aplicando data-font-size en <html>.
+
+   · compact     — 13px  — más contenido visible, ideal para densidad alta
+   · normal      — 14px  — equilibrio por defecto (recomendado)
+   · comfortable — 16px  — mejor legibilidad y accesibilidad
+
+   Se persiste en localStorage bajo la clave 'fontSize'.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+html:not([data-font-size]),
+html[data-font-size="normal"] {
+    font-size: 14px;
+}
+
+html[data-font-size="compact"] {
+    font-size: 13px;
+}
+
+html[data-font-size="comfortable"] {
+    font-size: 16px;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   5. OVERRIDES DE COMPONENTES
+   ──────────────────────────────────────────────────────────────────────────
+   Ajustes puntuales que las variables del preset no cubren directamente.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+html {
+    scroll-behavior: smooth;
+}

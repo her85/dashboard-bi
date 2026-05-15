@@ -1,0 +1,14 @@
+import type { Producto } from '../types/producto';
+
+export const productosSeed: Producto[] = [
+    { id: 'PROD001', nombre: 'AutoSeguro Básico', descripcion: 'Cobertura básica para vehículos: RC obligatoria + incendio', cobertura: 'Auto', primaBase: 6500, deducible: 50000, sumaAseguradaMax: 3000000, estado: 'Activo', fechaCreacion: '2022-01-10', polizasActivas: 48 },
+    { id: 'PROD002', nombre: 'AutoSeguro Full', descripcion: 'Cobertura total: todo riesgo, granizo, robo y cristales', cobertura: 'Auto', primaBase: 11500, deducible: 30000, sumaAseguradaMax: 8000000, estado: 'Activo', fechaCreacion: '2022-01-10', polizasActivas: 92 },
+    { id: 'PROD003', nombre: 'HogarProtegido', descripcion: 'Incendio, robo, inundación y RC del propietario del hogar', cobertura: 'Hogar', primaBase: 4200, deducible: 20000, sumaAseguradaMax: 5000000, estado: 'Activo', fechaCreacion: '2022-03-01', polizasActivas: 35 },
+    { id: 'PROD004', nombre: 'HogarTotal', descripcion: 'Cobertura integral: rotura de cristales, daños eléctricos y más', cobertura: 'Hogar', primaBase: 6800, deducible: 15000, sumaAseguradaMax: 10000000, estado: 'Activo', fechaCreacion: '2023-06-15', polizasActivas: 21 },
+    { id: 'PROD005', nombre: 'VidaPlus', descripcion: 'Seguro de vida con cobertura por fallecimiento e invalidez', cobertura: 'Vida', primaBase: 7200, deducible: 0, sumaAseguradaMax: 20000000, estado: 'Activo', fechaCreacion: '2022-06-01', polizasActivas: 57 },
+    { id: 'PROD006', nombre: 'VidaFamiliar', descripcion: 'Protección del grupo familiar, incluye asistencia médica', cobertura: 'Vida', primaBase: 12000, deducible: 0, sumaAseguradaMax: 30000000, estado: 'Activo', fechaCreacion: '2023-01-15', polizasActivas: 29 },
+    { id: 'PROD007', nombre: 'AccidentesPersonales', descripcion: 'Cobertura por accidentes con asistencia en viaje', cobertura: 'Accidentes', primaBase: 2800, deducible: 5000, sumaAseguradaMax: 2000000, estado: 'Activo', fechaCreacion: '2022-09-01', polizasActivas: 44 },
+    { id: 'PROD008', nombre: 'ComercioSeguro', descripcion: 'Protección integral para PyMEs: incendio, robo y RC comercial', cobertura: 'Comercio', primaBase: 15000, deducible: 80000, sumaAseguradaMax: 15000000, estado: 'Activo', fechaCreacion: '2023-03-10', polizasActivas: 18 },
+    { id: 'PROD009', nombre: 'AutoSeguro Clásico', descripcion: 'Producto descontinuado — RC + incendio versión anterior', cobertura: 'Auto', primaBase: 5200, deducible: 60000, sumaAseguradaMax: 2000000, estado: 'Inactivo', fechaCreacion: '2021-01-01', polizasActivas: 0 },
+    { id: 'PROD010', nombre: 'VidaJoven', descripcion: 'Producto en desarrollo para menores de 30 años', cobertura: 'Vida', primaBase: 3500, deducible: 0, sumaAseguradaMax: 10000000, estado: 'Borrador', fechaCreacion: '2026-02-01', polizasActivas: 0 },
+];
