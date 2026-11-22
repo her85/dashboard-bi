@@ -1,6 +1,6 @@
-# Dashboard BI — Gestión de Seguros
+# Interfaz grafica — Gestión de Seguros
 
-Dashboard de Business Intelligence orientado a la gestión operativa de una compañía de seguros. Permite visualizar y administrar clientes, pólizas, siniestros, peritaciones, reportes, auditoría y más, desde una interfaz moderna con soporte de temas claro/oscuro y paletas de color configurables.
+Interfaz grafica orientada a la gestión operativa de una compañía de seguros. Permite visualizar y administrar clientes, pólizas, siniestros, peritaciones, reportes, auditoría y más, desde una interfaz moderna con soporte de temas claro/oscuro y paletas de color configurables.
 
 ---
 
